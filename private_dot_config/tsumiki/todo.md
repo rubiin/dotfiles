@@ -2,11 +2,8 @@ todo: fix the widget style on widget settings
 
 todo: `modules.notification.dnd_on_screencast` No reader; the "DND while screencasting" behaviour is unimplemented.
 
-todo: implement bezels/curves on dock
 
 todo: check the cheatsheet
-
-todo: remove the media from quicksettings on player disappear similar to mpris
 
 todo: bar is started , spotify is there but nothing is playing. Now I play a media, the mpris still wont show
 
@@ -62,7 +59,6 @@ bug: fix wifi ap client disconnect button
 
 <https://github.com/Jas-SinghFSU/HyprPanel/issues/770>
 <https://github.com/Jas-SinghFSU/HyprPanel/issues/805>
-<https://github.com/Jas-SinghFSU/HyprPanel/i1ssues/614>
 
 <https://github.com/hyprland-community/awesome-hyprland>
 
@@ -80,7 +76,7 @@ Throttle frequent signals: If you're connecting to things like "changed" or "mot
 
 <https://github.com/amansxcalibur/zenith>
 
-<https://github.com/S4NKALP/Modus/blob/new/modules/dock/components/applications.py>
+<https://github.com/S4NKALP/Modus/blob/newmodules/dock/components/applications.py>
 
 <https://github.com/AhmedSaadi0/NibrasShell>
 

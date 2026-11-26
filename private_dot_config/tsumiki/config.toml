@@ -98,9 +98,10 @@ message = ""
 [widgets.battery.notifications.unplugged]
 enabled = false
 message = ""
+
 [widgets.quick_settings]
 hover_reveal = false
-toggles = ["wifi", "bluetooth", "power_profiles", "hyprsunset", "hypridle", "notification"]
+toggles = ["wifi", "bluetooth", "power_profiles", "nightlight", "hypridle", "notification"]
 
 [widgets.quick_settings.user]
 avatar = "~/.face"
@@ -122,45 +123,17 @@ show_time_tooltip = true
 # Hide the media section when no player is playing or paused
 hide_when_stopped = true
 
-[widgets.quick_settings.shortcuts]
-enabled = true
-
-[[widgets.quick_settings.shortcuts.items]]
-icon = ""
-label = "Terminal"
-command = "kitty"
-tooltip = "Open terminal"
-icon_size = 18
-
-[[widgets.quick_settings.shortcuts.items]]
-icon = ""
-label = "Browser"
-command = "firefox"
-tooltip = "Launch Firefox"
-icon_size = 18
-
-[[widgets.quick_settings.shortcuts.items]]
-icon = ""
-label = "Spotify"
-command = "spotify"
-tooltip = "Launch Spotify"
-icon_size = 18
-
-[[widgets.quick_settings.shortcuts.items]]
-icon = ""
-label = "Code"
-command = "code"
-tooltip = "Launch Code"
-icon_size = 18
-
 [widgets.bluetooth]
 # {state} -> "on" / "off"
 label_format = ""
 tooltip = true
+enabled_icon = "󰂱"
+disabled_icon = "󰂲"
 
 [widgets.brightness]
 tooltip = true
 step_size = 5
+level_icons = ["󰃞", "󰃝", "󰃟", "󰃠"]
 
 [widgets.wallpaper]
 label_format = "󰸉"
@@ -169,6 +142,15 @@ tooltip = true
 [widgets.cava]
 bars = 10
 color = "#89b4fa"
+framerate = 60
+noise_reduction = 77
+bar_width = 2
+bar_gap = 1
+low_cutoff = 50
+high_cutoff = 10000
+source = "auto"
+input = "pipewire"
+monstercat = 0
 
 [widgets.overview_button]
 label_format = "󰡃"
@@ -223,6 +205,7 @@ tooltip = true
 date_format = " %a %b %d,"
 calendar = true
 clock_format = "12h"
+dropdown_show_seconds = false
 hover_reveal = false
 reveal_duration = 500
 
@@ -247,6 +230,7 @@ label_format = ""
 # {temp}
 [widgets.hyprsunset]
 temperature = "2800k"
+gamma = 100
 enabled_icon = "󱩌"
 label_format = "{state}"
 disabled_icon = "󰛨"
@@ -254,7 +238,9 @@ tooltip = true
 
 [widgets.keyboard]
 tooltip = true
+# Fields: {layout}, {caps_state}, {num_state}
 label_format = "󰌌 {layout}"
+language_name_map = {}
 
 [widgets.window_count]
 label_format = " [{count}]"
@@ -282,6 +268,8 @@ compact_mode = false
 [widgets.microphone]
 tooltip = true
 label_format = "{state}"
+icon_active = ""
+icon_muted = ""
 
 [widgets.mpris]
 truncation_size = 15
@@ -289,6 +277,7 @@ tooltip = false
 hide_when_no_player = true
 label_format = "{title} - {artist}"
 ignore = []
+player_priority = []
 
 [widgets.ocr]
 tooltip = true
@@ -330,7 +319,7 @@ delayed_timeout = 5000
 path = "Pictures/Screenshots"
 label_format = "󰄀"
 tooltip = true
-annotation = false
+annotation = true
 delayed = false
 delayed_timeout = 5000
 capture_sound = false
@@ -349,6 +338,7 @@ hide_on_default = false
 icon_size = 16
 ignored = []
 hidden = []
+overrides = {}
 hide_when_empty = false
 tooltip = true
 
@@ -357,6 +347,7 @@ icon_size = 22
 ignored = []
 tooltip = true
 show_current_workspace_only = false
+hide_special_workspace_apps = false
 
 [widgets.theme_switcher]
 label_format = ""
@@ -381,6 +372,8 @@ brew = false
 [widgets.volume]
 tooltip = true
 step_size = 5
+icon_muted = "󰝟"
+level_icons = ["󰕿", "󰖀", "󰕾", "󱄠"]
 
 [widgets.weather]
 location = "kathmandu"
@@ -389,6 +382,7 @@ tooltip = true
 expanded = true
 temperature_unit = "celsius"
 wind_speed_unit = "kmh"
+time_format = "12h"
 interval = 86400
 hover_reveal = true
 reveal_duration = 500
@@ -503,11 +497,20 @@ label_format = "󰍽"  # the toggle button's whole label
 tooltip = "Utility Tools"
 style_classes = ["utility-tools"]
 
+[modules.wallpaper]
+# Wallpaper daemon the picker applies with: "hyprpaper" or "awww"
+backend = "awww"
+# Folder the picker lists wallpapers from (~ and env vars are expanded)
+directory = "~/Pictures/Wallpapers"
+# Grid order: "date" (newest first) or "name" (A-Z)
+sort = "date"
+
 [modules.bar]
 layer = "background"
 auto_hide = false
 auto_hide_timeout = 3_000
 location = "top"
+exclusive = true
 
 [modules.overview]
 enabled = false
@@ -827,6 +830,7 @@ description = "Todo do Todo"
 enabled = true
 timeout = 3_000
 anchor = "bottom-center"
+layer = "overlay"
 orientation = "horizontal"
 style = "default"
 percentage = true
@@ -838,7 +842,7 @@ osds = ["brightness", "volume"]
 [modules.launcher]
 enabled = true
 tooltip = true
-icon_size = 35
+icon_size = 32
 ignored = []
 anchor = "center"
 width = 280
@@ -864,6 +868,7 @@ plugins = [
 [modules.notification]
 enabled = true
 anchor = "top-right"
+layer = "overlay"
 auto_dismiss = true
 respect_expire = true
 ignored = []
@@ -906,6 +911,8 @@ hide_special_workspace_apps = false
 group_apps = true
 truncation_size = 20
 orientation = "horizontal"
+bezels = false
+bezel_size = 20
 show_launcher = true
 launcher_position = "last"
 ignored = []
@@ -935,6 +942,13 @@ anchor = "bottom-right"
 layer = "bottom"
 interval = 600
 
+[modules.desktop_notes]
+enabled = false
+layer = "bottom"
+note_width = 200
+save_delay = 800
+tooltip = true
+
 [modules.activate_linux]
 enabled = false
 anchor = "bottom-right"
@@ -944,8 +958,7 @@ layer = "bottom"
 left_section = ["@group:workspaces-group"]
 middle_section = [
     "date_time",
-    "weather",
-    "mpris"
+    "weather"
 ]
 right_section = ["@group:sys-group", "@group:utils-group", "system_tray", "power"]
 
@@ -983,7 +996,7 @@ wallpaper = "~/2.jpg"
 monochrome = true
 margin_x = "0"
 margin_y = "1.25em"
-opacity = 90
+opacity = 100
 padding_x = "0.8em"
 padding_y = "0.6em"
 scaling = 100
@@ -1147,11 +1160,30 @@ enabled = false
 radius = "16px"
 width = "1px"
 
+
+[styling.bar.widgets.wallpaper]
+icon_size = "14px"
+spacing = "0.125em"
+
+[styling.bar.widgets.wallpaper.border]
+enabled = false
+radius = "16px"
+width = "1px"
+
 [styling.bar.widgets.github_tray]
 icon_size = "16px"
 spacing = "0.125em"
 
 [styling.bar.widgets.github_tray.border]
+enabled = false
+radius = "16px"
+width = "1px"
+
+[styling.bar.widgets.gpu]
+icon_size = "12px"
+spacing = "0.125em"
+
+[styling.bar.widgets.gpu.border]
 enabled = false
 radius = "16px"
 width = "1px"
@@ -1183,6 +1215,15 @@ icon_size = "12px"
 spacing = "0.25em"
 
 [styling.bar.widgets.brightness.border]
+enabled = false
+radius = "16px"
+width = "1px"
+
+[styling.bar.widgets.breathe]
+icon_size = "14px"
+spacing = "0.125em"
+
+[styling.bar.widgets.breathe.border]
 enabled = false
 radius = "16px"
 width = "1px"
@@ -1405,11 +1446,11 @@ height = "5px"
 knob = true
 knob_height = "8px"
 
-[styling.bar.widgets.radio_player]
+[styling.bar.widgets.settings]
 icon_size = "12px"
 spacing = "0.125em"
 
-[styling.bar.widgets.radio_player.border]
+[styling.bar.widgets.settings.border]
 enabled = false
 radius = "16px"
 width = "1px"
