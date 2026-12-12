@@ -11,6 +11,8 @@ tooltip = true
 username = ""
 hostname = ""
 avatar_size = 44
+notifications_per_page = 8
+
 default_tab = "inbox"
 max_repos = 10
 sort_by = "updated"
@@ -26,6 +28,9 @@ show_notifications = true
 local_editor = "code"
 # Map owner/repository to an absolute local path (opened in the editor).
 local_projects = { "rubiin/tsumiki" = "~/code/tsumiki" }
+left_click = "dropdown:github_tray"
+right_click = ""
+middle_click = ""
 
 [widgets.github_tray.notify_reasons]
 review_requests = true
@@ -49,6 +54,9 @@ workflow_cancelled = true
 [widgets.ip_monitor]
 label_format = "󰖟"
 tooltip = true
+left_click = "dropdown:ip_monitor"
+right_click = ""
+middle_click = ""
 
 [widgets.clipboard]
 label_format = ""
@@ -56,6 +64,9 @@ tooltip = true
 item_tooltip = false
 show_images = true
 enable_pinning = true
+left_click = "dropdown:clipboard"
+right_click = ""
+middle_click = ""
 
 [widgets.breathe]
 label_format = ""
@@ -64,12 +75,26 @@ tooltip = true
 [widgets.emoji_picker]
 label_format = ""
 tooltip = true
-per_row = 9
+per_row = 6
 per_column = 4
+left_click = "dropdown:emoji_picker"
+right_click = ""
+middle_click = ""
 
 [widgets.kanban]
 label_format = "󱞁"
 tooltip = true
+left_click = "dropdown:kanban"
+right_click = ""
+middle_click = ""
+
+[widgets.todoist]
+label_format = "󰝖"
+tooltip = true
+# "active" | "total" | "done" | "hidden"
+count_mode = "active"
+max_items = 200
+max_text_length = 500
 
 [widgets.battery]
 full_battery_level = 100
@@ -100,8 +125,13 @@ enabled = false
 message = ""
 
 [widgets.quick_settings]
+tooltip = true
 hover_reveal = false
+wifi_list_height = 200
 toggles = ["wifi", "bluetooth", "power_profiles", "nightlight", "hypridle", "notification"]
+left_click = "dropdown:quick_settings"
+right_click = ""
+middle_click = ""
 
 [widgets.quick_settings.user]
 avatar = "~/.face"
@@ -157,6 +187,7 @@ label_format = "󰡃"
 tooltip = true
 
 [widgets.click_counter]
+tooltip = true
 count = 0
 
 [widgets.cpu]
@@ -187,9 +218,16 @@ unit = "gb"
 [widgets.usb_manager]
 label_format = "󰕓"
 tooltip = true
-
+# Ignore filesystems smaller than this many GB (0 disables the filter).
+min_size_gb = 2
+ignored_filesystems = ["swap", "vfat", "iso9660", "squashfs"]
+ignored_labels = ["system reserved", "recovery", "winre tools", "efi", "esp"]
 
 # {used} {total} {percentage}
+left_click = "dropdown:usb_manager"
+right_click = ""
+middle_click = ""
+
 [widgets.memory]
 label_format = ""
 tooltip = true
@@ -208,6 +246,9 @@ clock_format = "12h"
 dropdown_show_seconds = false
 hover_reveal = false
 reveal_duration = 500
+left_click = "dropdown:weather"
+right_click = ""
+middle_click = ""
 
 [widgets.date_time.notification]
 enabled = true
@@ -225,7 +266,6 @@ tooltip = true
 tooltip = true
 quiet = false
 label_format = ""
-
 
 # {temp}
 [widgets.hyprsunset]
@@ -252,7 +292,6 @@ tooltip = true
 truncation_size = 2
 label_format = " {language}"
 
-
 [widgets.network_usage]
 tooltip = true
 upload = true
@@ -264,6 +303,9 @@ kb_digits = 0
 mb_digits = 2
 interval = 2000
 compact_mode = false
+left_click = "dropdown:network_usage"
+right_click = ""
+middle_click = ""
 
 [widgets.microphone]
 tooltip = true
@@ -278,6 +320,9 @@ hide_when_no_player = true
 label_format = "{title} - {artist}"
 ignore = []
 player_priority = []
+left_click = "dropdown:mpris"
+right_click = ""
+middle_click = ""
 
 [widgets.ocr]
 tooltip = true
@@ -328,7 +373,6 @@ capture_sound = false
 stopped_icon = "󱫞"
 running_icon = "󱫠"
 
-
 [widgets.submap]
 tooltip = true
 label_format = "󰌌 {submap}"
@@ -341,6 +385,9 @@ hidden = []
 overrides = {}
 hide_when_empty = false
 tooltip = true
+left_click = "dropdown:system_tray"
+right_click = ""
+middle_click = ""
 
 [widgets.taskbar]
 icon_size = 22
@@ -352,6 +399,29 @@ hide_special_workspace_apps = false
 [widgets.theme_switcher]
 label_format = ""
 notify = false
+
+[widgets.ai_usage]
+label_format = " {copilot}"
+tooltip = true
+refresh_interval = 60
+show_reset = true
+reset_countdown = false
+left_click = "dropdown:ai_usage"
+right_click = ""
+middle_click = ""
+
+[widgets.ai_usage.providers]
+claude = true
+codex = true
+copilot = true
+opencode = true
+zai = true
+kimi = true
+deepseek = true
+openrouter = true
+mistral = true
+grok = true
+antigravity = true
 
 [widgets.updates]
 label_format = "{total}"
@@ -368,6 +438,7 @@ auto_hide = false
 flatpak = true
 snap = false
 brew = false
+mise = true
 
 [widgets.volume]
 tooltip = true
@@ -387,6 +458,9 @@ interval = 86400
 hover_reveal = true
 reveal_duration = 500
 provider = "open-meteo"
+left_click = "dropdown:weather"
+right_click = ""
+middle_click = ""
 
 [widgets.window_title]
 icon = true
@@ -423,10 +497,31 @@ tooltip = true
 label_format = "🍅"
 tooltip = true
 
+# --- Ambient Sounds ---
+left_click = "dropdown:pomodoro"
+right_click = ""
+middle_click = ""
+
+[widgets.ambient_sounds]
+label_format = "🎵"
+tooltip = true
+default_volume = 75
+volume_step = 5
+middle_click_preset = ""
+sleep_timer = true
+sleep_timer_minutes = 30
+auto_start = "off"
+auto_start_preset = ""
+auto_start_sounds = []
+startup_delay = 2
+
 [widgets.dns_switcher]
 # {current_dns} -> active provider, or the default label
 label_format = "󰚘"
 tooltip = true
+left_click = "dropdown:dns_switcher"
+right_click = ""
+middle_click = ""
 
 [widgets.cloudflare_warp]
 connected_icon = ""
@@ -434,6 +529,9 @@ disconnected_icon = ""
 # {state} -> "connected" / "disconnected"
 label_format = ""
 tooltip = true
+left_click = "dropdown:cloudflare_warp"
+right_click = ""
+middle_click = ""
 
 [[widgets.custom_widget]]
 id = "volume"
@@ -504,6 +602,10 @@ backend = "awww"
 directory = "~/Pictures/Wallpapers"
 # Grid order: "date" (newest first) or "name" (A-Z)
 sort = "date"
+tile_width = 256
+tile_height = 144
+tile_radius = 10
+grid_columns = 3
 
 [modules.bar]
 layer = "background"
@@ -518,6 +620,7 @@ layer = "top"
 anchor = "center"
 transition_type = "crossfade"
 transition_duration = 350
+scale = 0.14
 
 # ── Keymap cheatsheet ─────────────────────────────────
 # A centered overlay listing `sections`. Sections flow into the currently
@@ -534,6 +637,10 @@ columns = 4
 groups_per_page = 8   # Sections per page; extra sections spill onto the next page
 column_width = 300   # Fixed column width in px
 key_width = 190       # Key badge column width in px, so descriptions line up
+column_spacing = 22
+section_spacing = 2
+key_spacing = 3
+entry_spacing = 8
 accent_keys = ["super"]
 transition_type = "crossfade"
 transition_duration = 200
@@ -839,17 +946,52 @@ transition_type = "slide-up"
 transition_duration = 500
 osds = ["brightness", "volume"]
 
+# Keystroke visualizer. Needs `libinput` (all keyboards) or `evtest` (one
+# device), plus membership in the 'input' group: sudo usermod -aG input $USER
+[modules.screenkey]
+enabled = false
+visualizer_enabled = true
+fade_timeout = 1500
+layer = "overlay"              # background | bottom | top | overlay
+anchor = "bottom-center"
+char_limit = 20
+history_limit = 1
+custom_separator = "+"
+show_shortcuts = true
+show_normal_keys = false
+show_mouse_clicks = false
+show_modifier_status = false
+show_only_modifiers = false
+ignore_filter_keys = true
+mac_symbols = false
+selected_device = "all"        # all keyboards (libinput) or /dev/input/eventN (evtest)
+
+# Polkit authentication agent. Only one agent may be primary per session, so
+# disable other desktop agents (e.g. polkit-gnome-authentication-agent-1)
+# before enabling this one.
+[modules.polkit]
+enabled = true
+layer = "overlay"              # background | bottom | top | overlay
+width = 380
+icon_size = 44
+show_details = true
+auth_timeout = 90              # seconds per attempt before giving up
+
 [modules.launcher]
 enabled = true
 tooltip = true
 icon_size = 32
 ignored = []
 anchor = "center"
-width = 280
+width = 560
 height = 320
 layout = "list"
 grid_columns = 3
 grid_spacing = 12
+fuzzy_match_threshold = 0.6
+min_grid_item_size = 84
+frequent_limit = 5
+pinned_limit = 6
 plugins_enabled = true
 plugins_dir = ""
 plugins = [
@@ -860,6 +1002,7 @@ plugins = [
     "emoji",
     "history",
     "kill",
+    "port",
     "search",
     "shorten",
     "translate",
@@ -874,6 +1017,8 @@ respect_expire = true
 ignored = []
 transition_type = "slide-left"
 transition_duration = 350
+swipe_dismiss_threshold = 0.35
+icon_size = 20
 per_app_limits = {}
 play_sound = false
 max_actions = 3
@@ -946,6 +1091,7 @@ interval = 600
 enabled = false
 layer = "bottom"
 note_width = 200
+note_height = 180
 save_delay = 800
 tooltip = true
 
@@ -958,7 +1104,9 @@ layer = "bottom"
 left_section = ["@group:workspaces-group"]
 middle_section = [
     "date_time",
-    "weather"
+    "weather",
+    "mpris",
+    "ambient_sounds"
 ]
 right_section = ["@group:sys-group", "@group:utils-group", "system_tray", "power"]
 
@@ -971,6 +1119,16 @@ restart_delay = 1500
 multi_monitor = false
 tooltips = true
 language = "en"
+
+[general.popover]
+transition_type = "auto"
+animation = true
+close_on_escape = true
+close_delay = 200
+bezel = true
+bezel_size = 20
+bar_gap = -70
+window_pool_size = 4
 
 [styling]
 border-radius = "10px"
@@ -1113,7 +1271,6 @@ enabled = false
 radius = "16px"
 width = "1px"
 
-
 [styling.bar.widgets.dns_switcher]
 icon_size = "12px"
 spacing = "0.125em"
@@ -1128,6 +1285,35 @@ icon_size = "12px"
 spacing = "0.125em"
 
 [styling.bar.widgets.cloudflare_warp.border]
+enabled = false
+radius = "16px"
+width = "1px"
+
+
+[styling.bar.widgets.ai_usage]
+icon_size = "12px"
+spacing = "0.125em"
+
+[styling.bar.widgets.ai_usage.border]
+enabled = false
+radius = "16px"
+width = "1px"
+
+[styling.bar.widgets.collapsible_group]
+icon_size = "12px"
+spacing = "0.125em"
+# Per-widget colors (optional). Values: theme token names or literal colors (#hex/rgb(a)/hsl(a)).
+# [styling.bar.widgets.collapsible_group.colors]
+# background = "surface-neutral"
+# foreground = "text-main"
+# [styling.bar.widgets.collapsible_group.colors.hover]
+# background = "surface-highlight"
+# foreground = "text-main"
+# [styling.bar.widgets.collapsible_group.colors.active]
+# background = "accent-blue"
+# foreground = "background-dark"
+
+[styling.bar.widgets.collapsible_group.border]
 enabled = false
 radius = "16px"
 width = "1px"
@@ -1200,6 +1386,10 @@ width = "1px"
 [styling.bar.widgets.custom_widget]
 icon_size = "12px"
 spacing = "0.125em"
+# Per-widget colors (optional). Values: theme token names or literal colors (#hex/rgb(a)/hsl(a)).
+# [styling.bar.widgets.custom_widget.colors]
+# background = "surface-neutral"
+# foreground = "text-main"
 # Per-instance color overrides by widget id (e.g. [[widgets.custom_widget]] id = "volume").
 # [styling.bar.widgets.custom_widget.overrides."volume".colors]
 # background = "#1e66f5"
@@ -1264,7 +1454,6 @@ enabled = false
 radius = "16px"
 width = "1px"
 
-
 [styling.bar.widgets.overview_button]
 icon_size = "12px"
 spacing = "0.125em"
@@ -1293,7 +1482,7 @@ radius = "16px"
 width = "1px"
 
 [styling.bar.widgets.date_time]
-icon_size = "12px"  # TODO: add this
+icon_size = "14px"
 spacing = "0.125em"
 
 [styling.bar.widgets.date_time.border]
@@ -1347,6 +1536,15 @@ icon_size = "12px"
 spacing = "0.125em"
 
 [styling.bar.widgets.kanban.border]
+enabled = false
+radius = "16px"
+width = "1px"
+
+[styling.bar.widgets.todoist]
+icon_size = "14px"
+spacing = "0.125em"
+
+[styling.bar.widgets.todoist.border]
 enabled = false
 radius = "16px"
 width = "1px"
@@ -1572,7 +1770,6 @@ enabled = false
 radius = "16px"
 width = "1px"
 
-
 [styling.bar.widgets.workspaces]
 icon_size = "12px"
 spacing = "0.125em"
@@ -1716,3 +1913,10 @@ spread = 0
 height = "7px"
 knob = false
 knob_height = "8px"
+
+[styling.modules.screenkey]
+font_size = 24
+margin_size = 24
+overlay_opacity = 90
+keycap_style = "default"       # default | laptop | lowprofile | pbt | minimal
+rounded_keycaps = true

@@ -218,7 +218,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "opaque-windows",
 	match = {
-		class = "^(code-insiders-url-handler)$|^(code-insiders)$|^(vivaldi-stable)$|^(zen)$|^(com.gabm.satty)$|^(vlc)$|^(.*mpv.*)$",
+		class = "^(code-insiders-url-handler)$|^(code-insiders)$|^(vivaldi-stable)$|^(zen)$|^(com.gabm.satty)$|^(vlc)$|^(.*mpv.*)|^(xdg-desktop-portal-gtk)$",
 	},
 	opaque = true,
 })
