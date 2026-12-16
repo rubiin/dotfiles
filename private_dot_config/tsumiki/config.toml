@@ -126,7 +126,6 @@ message = ""
 
 [widgets.quick_settings]
 tooltip = true
-hover_reveal = false
 wifi_list_height = 200
 toggles = ["wifi", "bluetooth", "power_profiles", "nightlight", "hypridle", "notification"]
 left_click = "dropdown:quick_settings"
@@ -241,12 +240,13 @@ tooltip = true
 
 [widgets.date_time]
 date_format = " %a %b %d,"
+label_format = "{datetime}"
 calendar = true
 clock_format = "12h"
 dropdown_show_seconds = false
 hover_reveal = false
 reveal_duration = 500
-left_click = "dropdown:weather"
+left_click = "dropdown:date_time"
 right_click = ""
 middle_click = ""
 
@@ -428,7 +428,7 @@ label_format = "{total}"
 pad_zero = true
 available_icon = "󰏗"
 no_updates_icon = "󰏖"
-os = "arch"
+os = "auto"
 hover_reveal = false
 reveal_duration = 500
 interval = 3600

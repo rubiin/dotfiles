@@ -2,7 +2,6 @@ todo: fix the widget style on widget settings
 
 todo: `modules.notification.dnd_on_screencast` No reader; the "DND while screencasting" behaviour is unimplemented.
 
-
 todo: check the cheatsheet
 
 todo: bar is started , spotify is there but nothing is playing. Now I play a media, the mpris still wont show
@@ -24,10 +23,6 @@ todo: add graph for upload download (<https://github.com/noctalia-dev/legacy-v4-
 todo: <https://github.com/noctalia-dev/legacy-v4-plugins/blob/main/github-feed/preview.png>
 
 todo: fix eventbox hover teal highlight
-
-TODO: add popover animation
-
-TODO: fix the sliders on quick settings, vertical layout is broken
 
 todo: add brightness and volume tooltips
 
