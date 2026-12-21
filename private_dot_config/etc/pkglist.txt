@@ -162,6 +162,7 @@ libftdi
 libgme
 libgoom2
 libgsf
+libinput-tools
 libkate
 liblrdf
 libltc
@@ -178,7 +179,6 @@ libusb-compat
 linux
 linux-firmware
 linux-firmware-marvell
-linux-headers
 linux-lts
 lite-xl
 live-media

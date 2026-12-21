@@ -1,3 +1,4 @@
+antigravity
 apiark-bin
 fabric-cli-git
 gitflow-cjs
