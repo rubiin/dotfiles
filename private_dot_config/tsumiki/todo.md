@@ -12,7 +12,6 @@ todo: add battery notifications
 /home/devina/.local/bin/tsu: line 100: 22148 Aborted       (core dumped) "$venv_python" main.py
 ❌ Failed to start Tsumiki Bar
 
-todo: make the seekbar longer
 
 todo: hyprland client
 
