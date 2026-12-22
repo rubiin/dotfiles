@@ -27,7 +27,6 @@ Places Icons Static Size=16
 MenuBar=Disabled
 
 [MainWindow][Toolbar mainToolBar]
-IconSize=16
 ToolButtonStyle=IconOnly
 
 [PlacesPanel]
