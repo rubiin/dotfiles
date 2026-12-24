@@ -89,10 +89,10 @@ hl.on("hyprland.start", function()
 	-- Matches old `exec = ...` behavior (runs on config load/reload).
 	hl.exec_cmd("sleep 5; tsu -start")
 
-	-- Matches old `exec-once = ...` startup behavior.
-	hl.on("hyprland.start", function()
-		hl.exec_cmd("sleep 5; safeeyes -e")
-	end)
+	-- -- Matches old `exec-once = ...` startup behavior.
+	-- hl.on("hyprland.start", function()
+	-- 	hl.exec_cmd("sleep 5; safeeyes -e")
+	-- end)
 end)
 
 ----------------
