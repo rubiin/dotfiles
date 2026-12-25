@@ -13,6 +13,9 @@ todo: add battery notifications
 ❌ Failed to start Tsumiki Bar
 
 
+todo: fix style of date menu notification group
+
+
 todo: hyprland client
 
 todo: add graph for upload download (<https://github.com/noctalia-dev/legacy-v4-plugins/blob/main/network-indicator/preview.png>)
